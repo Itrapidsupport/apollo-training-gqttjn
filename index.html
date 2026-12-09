@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Private access | Apollo Industrial</title>
+<script>try{if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);if(localStorage.getItem('apl-sat.access.v1'))document.documentElement.className='auto';}catch(e){}</script>
+<link rel="preload" href="assets/fonts/GeneralSans-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css?v=3">
+<link rel="icon" href="data:,">
+<style>
+/* Access page. Same tokens as the course (app.css): navy ink, steel accent, General Sans + Inter Tight. */
+html,body{height:100%}
+body.g{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:1fr auto;background:var(--paper);overflow-x:hidden;position:relative}
+html.auto body.g>*{visibility:hidden}
+.g-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;animation:gFade 2.4s var(--ease) .15s forwards;transition:opacity .7s var(--ease)}
+.g-bg .ro{position:absolute;color:var(--teal);will-change:transform}
+.g-bg .ro svg{width:100%;height:100%;display:block}
+.g-bg .a{width:980px;height:980px;right:-330px;top:-360px;opacity:.17;animation:gTurn 420s linear infinite}
+.g-bg .b{width:820px;height:820px;left:-340px;bottom:-380px;opacity:.12;animation:gTurn 520s linear infinite reverse}
+.g-bg .rule{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--rule) 18%,var(--rule) 82%,transparent);opacity:.7}
+@keyframes gTurn{to{transform:rotate(360deg)}}
+@keyframes gFade{to{opacity:1}}
+@keyframes gRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes gDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}36%{transform:translateX(6px)}54%{transform:translateX(-4px)}72%{transform:translateX(3px)}88%{transform:translateX(-1px)}}
+
+.g-main{position:relative;z-index:1;display:grid;place-items:center;padding:56px 20px 40px}
+.g-card{position:relative;width:100%;max-width:492px;background:#fff;border:1px solid var(--rule);padding:56px 56px 40px;box-shadow:0 1px 0 rgba(11,34,54,.02),0 40px 90px -48px rgba(11,34,54,.22);animation:gRise .9s var(--ease) both;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.g-card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--navy)}
+.g-card .bar{position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease),opacity .3s}
+.g-card.busy .bar{transform:scaleX(.82);transition:transform 2.6s cubic-bezier(.1,.7,.2,1)}
+.g-card.ok .bar{transform:scaleX(1);transition:transform .35s var(--ease)}
+.g-card.rdy{animation:none}
+.g-card.rdy.shake{animation:gShake .46s cubic-bezier(.36,.07,.19,.97) both}
+.g-card>*{animation:gRise .8s var(--ease) both;animation-delay:var(--d,0s)}
+.g-card>.bar{animation:none}
+.g-logo{height:34px;width:auto}
+.g-card .eyebrow{margin-top:44px;font-size:15px}
+.g-h{font:600 34px/1.08 var(--head);letter-spacing:-.022em;margin-top:16px}
+.g-lede{font:400 16.5px/1.55 var(--body);color:var(--muted);margin-top:14px;max-width:24em}
+.g-lbl{display:block;font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:38px}
+.g-field{position:relative;margin-top:12px}
+.g-field input{display:block;width:100%;height:58px;border:1px solid var(--rule2);border-radius:0;background:#fff;color:var(--ink);font:500 17px/1 var(--body);letter-spacing:.01em;padding:0 60px 0 18px;outline:0;-webkit-appearance:none;appearance:none;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.g-field input[type=password]:not(:placeholder-shown){letter-spacing:.16em}
+.g-field input::placeholder{color:var(--faint);letter-spacing:.01em;font-weight:400}
+.g-field input:focus{border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--teal)}
+.g-field.bad input{border-color:var(--risk);box-shadow:inset 0 -2px 0 var(--risk)}
+.g-field input::-ms-reveal{display:none}
+.g-eye{position:absolute;right:4px;top:4px;width:50px;height:50px;display:grid;place-items:center;color:var(--faint);transition:color .2s}
+.g-eye svg{width:21px;height:21px}
+.g-eye .off{opacity:0;transition:opacity .2s}
+.g-eye[aria-pressed=true]{color:var(--teal2)}
+.g-eye[aria-pressed=true] .off{opacity:1}
+@media (hover:hover) and (pointer:fine){.g-eye:hover{color:var(--ink)}}
+.g-msg{min-height:22px;margin-top:10px;font:500 14.5px/1.5 var(--body);color:var(--risk);opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.g-msg.on{opacity:1;transform:none}
+.g-go{width:100%;margin-top:14px;justify-content:space-between;padding:0 22px 0 24px;min-height:58px}
+.g-go .ck{display:none}
+.g-go .ck polyline{stroke-dasharray:14;stroke-dashoffset:14}
+.g-card.busy .g-go{pointer-events:none}
+.g-card.busy .g-go svg.ar{opacity:.45}
+.g-card.ok .g-go{background:var(--teal2);border-color:var(--teal2);pointer-events:none}
+.g-card.ok .g-go .ar{display:none}
+.g-card.ok .g-go .ck{display:block}
+.g-card.ok .g-go .ck polyline{transition:stroke-dashoffset .45s var(--ease) .05s;stroke-dashoffset:0}
+.g-help{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);font:400 14.5px/1.5 var(--body);color:var(--muted);display:flex;align-items:center;gap:10px}
+.g-help svg{width:15px;height:15px;color:var(--teal2);flex:none}
+.g-ftr{position:relative;z-index:1;padding:0 var(--gut) 30px}
+.g-ftr .in{max-width:var(--wrap);margin:0 auto;border-top:1px solid var(--rule);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;animation:gFade 1.2s var(--ease) .6s both}
+.g-ftr .conf{font:500 13px/1.4 var(--body);color:var(--muted);letter-spacing:.02em}
+.g-ftr .by img{height:26px}
+.g-ftr .by span{display:inline}
+body.g.leave .g-card{opacity:0;transform:translateY(-14px)}
+body.g.leave .g-bg,body.g.leave .g-ftr{opacity:0!important;transition:opacity .5s var(--ease)}
+@media (max-width:700px){
+  .g-main{padding:28px 16px 28px;place-items:start center;align-content:center}
+  .g-card{padding:36px 26px 28px}
+  .g-logo{height:30px}
+  .g-card .eyebrow{margin-top:32px;font-size:14px}
+  .g-h{font-size:29px}
+  .g-lede{font-size:16px}
+  .g-lbl{margin-top:30px}
+  .g-help{margin-top:28px;padding-top:20px}
+  .g-bg .a{width:560px;height:560px;right:-250px;top:-230px}
+  .g-bg .b{width:520px;height:520px;left:-260px;bottom:-250px}
+  .g-bg .rule{display:none}
+  .g-ftr{padding:0 16px 22px}
+  .g-ftr .in{padding-top:18px;gap:12px}
+  .g-ftr .conf{font-size:12.5px}
+  .g-ftr .by{font-size:12px}
+  .g-ftr .by img{height:22px}
+}
+@media (max-height:640px){.g-card .eyebrow{margin-top:26px}.g-lbl{margin-top:24px}.g-help{margin-top:22px}}
+@media (prefers-reduced-motion:reduce){
+  .g-bg .ro,.g-card,.g-card>*,.g-card.shake,.g-ftr .in{animation:none!important}
+  .g-bg{animation:none;opacity:1}
+  .g-card{opacity:1}
+}
+</style>
+</head>
+<body class="g">
+<div class="g-bg" aria-hidden="true"><div class="ro a" data-n="14" data-lobes="11"></div><div class="ro b" data-n="12" data-lobes="9"></div></div>
+
+<main class="g-main">
+  <form class="g-card" id="gate" novalidate autocomplete="off">
+    <i class="bar"></i>
+    <img class="g-logo" src="assets/brand/apollo-logo.svg" alt="Apollo Industrial" width="175" height="34" style="--d:.1s">
+    <p class="eyebrow" style="--d:.18s">Security awareness</p>
+    <h1 class="g-h" style="--d:.24s">Private access</h1>
+    <p class="g-lede" style="--d:.3s">This training is reserved for the Apollo Industrial team. Enter your access password to continue.</p>
+    <label class="g-lbl" for="pw" style="--d:.38s">Access password</label>
+    <div class="g-field" id="field" style="--d:.42s">
+      <input id="pw" name="access" type="password" placeholder="Enter password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="msg" required>
+      <button type="button" class="g-eye" id="eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 11S5.2 4.9 11 4.9 20.2 11 20.2 11 16.8 17.1 11 17.1 1.8 11 1.8 11z"/><circle cx="11" cy="11" r="2.7"/><path class="off" d="M4 3.6l14 14.8"/></svg></button>
+    </div>
+    <p class="g-msg" id="msg" role="alert" style="--d:.42s"></p>
+    <button class="btn g-go" id="go" type="submit" style="--d:.48s"><span id="goT">Continue</span><svg class="ar" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg class="ck" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.6,9.6 7.4,13.2 14.6,4.9"/></svg></button>
+    <p class="g-help" style="--d:.56s"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.2" width="10" height="6.6"/><path d="M5.2 7.2V5.1a2.8 2.8 0 0 1 5.6 0v2.1"/></svg><span>Need access? Contact your administrator.</span></p>
+  </form>
+</main>
+
+<footer class="g-ftr"><div class="in">
+  <p class="conf">Private and confidential. Prepared for Apollo Industrial.</p>
+  <div class="by"><span>Delivered by <span class="nw">IT Rapid Support Inc.</span></span><img src="assets/brand/itrs-logo.png" alt="IT Rapid Support" width="81" height="26"></div>
+</div></footer>
+<noscript><p style="position:fixed;left:0;right:0;bottom:90px;text-align:center;font:500 15px/1.4 sans-serif;z-index:5">Please enable JavaScript to open this training.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+  var C={"root":"","page":"assets/vault/p0.bin","salt":"pX1FzupR3KJ01wEaGT8XaA==","it":600000,"kid":"596cda57","pre":{},"lazy":{}}, LS='apl-sat.access.v1', $=function(i){return document.getElementById(i);};
+  var card=$('gate'), pw=$('pw'), msg=$('msg'), field=$('field'), eye=$('eye'), goT=$('goT'), busy=false;
+  var sub=window.crypto&&window.crypto.subtle;
+
+  /* fine guilloche line work, same drawing as the course */
+  function guil(el){var n=+el.dataset.n,lobes=+el.dataset.lobes,R=180,a=58,ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','-250 -250 500 500');
+    for(var k=0;k<n;k++){var ph=(k/n)*Math.PI*2/lobes*2,d='';for(var i=0;i<=720;i++){var t=i/720*Math.PI*2,r=R+a*Math.sin(lobes*t+ph*lobes/2)*Math.cos(2*t+k*.26);d+=(i?'L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1);}
+      var p=document.createElementNS(ns,'path');p.setAttribute('d',d+'Z');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','.5');svg.appendChild(p);}
+    [240,112,106].forEach(function(r){var c=document.createElementNS(ns,'circle');c.setAttribute('r',r);c.setAttribute('fill','none');c.setAttribute('stroke','currentColor');c.setAttribute('stroke-width','.5');svg.appendChild(c);});el.appendChild(svg);}
+  function drawBg(){document.querySelectorAll('.g-bg .ro').forEach(function(e){if(!e.firstChild)guil(e);});}
+
+  function b2u(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function u2b(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function raw(url){return fetch(C.root+url).then(function(r){if(!r.ok)throw new Error('net');return r.arrayBuffer();});}
+  function dec(key,buf){return sub.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},key,new Uint8Array(buf,12));}
+  function derive(p){return sub.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']).then(function(k){
+    return sub.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b2u(C.salt),iterations:C.it},k,256);});}
+  function imp(bits){return sub.importKey('raw',bits,'AES-GCM',false,['decrypt']);}
+
+  var pagePromise=null;
+  function pageBuf(){return pagePromise||(pagePromise=raw(C.page).catch(function(e){pagePromise=null;throw e;}));}
+
+  /* decrypt this page (and what it needs up front), then hand the document over */
+  function open(key,fast){
+    return pageBuf().then(function(buf){return dec(key,buf);}).then(function(plain){
+      var html=new TextDecoder().decode(plain), G={key:key,root:C.root,media:{}};
+      G.blob=function(url,type){return raw(url).then(function(b){return dec(key,b);}).then(function(p){return URL.createObjectURL(new Blob([p],{type:type}));});};
+      var pre=Object.keys(C.pre||{}).map(function(k){return G.blob(C.pre[k][0],C.pre[k][1]).then(function(u){html=html.split(k).join(u);});});
+      Object.keys(C.lazy||{}).forEach(function(k){G.media[k]=G.blob(C.lazy[k][0],C.lazy[k][1]);G.media[k].catch(function(){});});
+      return Promise.all(pre).then(function(){return {html:html,G:G};});
+    }).then(function(o){
+      return (fast?Promise.resolve():leave()).then(function(){
+        window.__apl=o.G;
+        document.open();document.write(o.html.replace('<html ','<html class="'+(fast?'apl-fast':'apl-in')+'" '));document.close();
+      });
+    });
+  }
+  function leave(){document.body.classList.add('leave');return wait(620);}
+
+  function say(t){msg.textContent=t;msg.classList.toggle('on',!!t);field.classList.toggle('bad',!!t);}
+  function shake(){card.classList.add('rdy');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
+  card.addEventListener('animationend',function(e){if(e.target!==card)return;if(e.animationName==='gShake')card.classList.remove('shake');else card.classList.add('rdy');});
+  setTimeout(function(){card.classList.add('rdy');},1600);
+
+  function submit(e){
+    e.preventDefault(); if(busy)return;
+    var p=pw.value.trim().toLowerCase();
+    if(!p){say('Please enter your access password.');shake();pw.focus();return;}
+    if(!sub){say('This browser cannot open the training. Please use a current browser.');return;}
+    busy=true;say('');card.classList.add('busy');goT.textContent='Verifying';pw.readOnly=true;
+    var bits;
+    Promise.all([derive(p).then(function(b){bits=b;return imp(b);}),wait(650)]).then(function(r){
+      return pageBuf().then(function(buf){return dec(r[0],buf).then(function(){return r[0];},function(){throw new Error('bad');});});
+    }).then(function(key){
+      try{localStorage.setItem(LS,C.kid+'.'+u2b(new Uint8Array(bits)));}catch(x){}
+      card.classList.remove('busy');card.classList.add('ok');goT.textContent='Welcome';
+      return wait(780).then(function(){return open(key,false);});
+    }).catch(function(err){
+      busy=false;pw.readOnly=false;card.classList.remove('busy','ok');goT.textContent='Continue';
+      if(err&&err.message==='bad'){say('Password not recognised. Please try again.');shake();pw.focus();pw.select();}
+      else say('The training could not be loaded. Check your connection and try again.');
+    });
+  }
+  card.addEventListener('submit',submit);
+  pw.addEventListener('input',function(){if(msg.textContent)say('');});
+  eye.addEventListener('click',function(){var on=pw.type==='password';pw.type=on?'text':'password';eye.setAttribute('aria-pressed',on);eye.setAttribute('aria-label',on?'Hide password':'Show password');pw.focus();});
+
+  function showGate(){document.documentElement.className='';drawBg();pageBuf().catch(function(){});if(matchMedia('(pointer:fine)').matches)setTimeout(function(){pw.focus({preventScroll:true});},700);}
+
+  /* remembered on this device */
+  var saved=null;try{saved=localStorage.getItem(LS);}catch(x){}
+  if(saved&&sub&&saved.indexOf(C.kid+'.')===0){
+    imp(b2u(saved.slice(C.kid.length+1))).then(function(k){return open(k,true);}).catch(function(err){
+      if(!err||err.message!=='net'){try{localStorage.removeItem(LS);}catch(x){}}
+      showGate();
+    });
+  } else { if(saved){try{localStorage.removeItem(LS);}catch(x){}} showGate(); }
+})();
+</script>
+</body>
+</html>
